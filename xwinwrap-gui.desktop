@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Xwinwrap Manager
+Comment=Nitrogen-style GUI wallpaper manager for xwinwrap and mpv
+Exec=xwinwrap-gui
+Icon=video-x-generic
+Terminal=false
+Categories=Utility;AudioVideo;
