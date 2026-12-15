@@ -1,14 +1,5 @@
 #!/bin/sh
-""":"
-for py in python3 python3.12 python3.15 python3.11 python3.10; do
-    if command -v "$py" >/dev/null 2>&1; then
-        exec "$py" -c 'import sys; src = open(sys.argv[1], encoding="utf-8").read().split("# --- PYTHON START ---\n", 1)[1]; sys.argv = [sys.argv[1]] + sys.argv[2:]; exec(compile(src, sys.argv[1], "exec"), {"__name__": "__main__", "__file__": sys.argv[1]})' "$0" "$@"
-    fi
-done
-echo "xwinwrap-gui: no Python 3 interpreter found in PATH" >&2
-exit 1
-"""
-# --- PYTHON START ---
+''''exec "$(command -v python3 || command -v python3.12 || command -v python3.15 || command -v python3.11 || command -v python3.10)" "$0" "$@" # '''
 import os
 import sys
 import json
